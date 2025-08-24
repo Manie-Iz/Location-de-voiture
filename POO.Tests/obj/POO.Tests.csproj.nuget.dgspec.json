@@ -1,34 +1,33 @@
 {
   "format": 1,
   "restore": {
-    "/Users/mac/Desktop/Amine/POO.Tests/POO.Tests.csproj": {}
+    "/Users/amine/Documents/GitHub/Location-de-voiture/POO.Tests/POO.Tests.csproj": {}
   },
   "projects": {
-    "/Users/mac/Desktop/Amine/POO.Tests/POO.Tests.csproj": {
+    "/Users/amine/Documents/GitHub/Location-de-voiture/POO.Tests/POO.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/mac/Desktop/Amine/POO.Tests/POO.Tests.csproj",
+        "projectUniqueName": "/Users/amine/Documents/GitHub/Location-de-voiture/POO.Tests/POO.Tests.csproj",
         "projectName": "POO.Tests",
-        "projectPath": "/Users/mac/Desktop/Amine/POO.Tests/POO.Tests.csproj",
-        "packagesPath": "/Users/mac/.nuget/packages/",
-        "outputPath": "/Users/mac/Desktop/Amine/POO.Tests/obj/",
+        "projectPath": "/Users/amine/Documents/GitHub/Location-de-voiture/POO.Tests/POO.Tests.csproj",
+        "packagesPath": "/Users/amine/.nuget/packages/",
+        "outputPath": "/Users/amine/Documents/GitHub/Location-de-voiture/POO.Tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/mac/.nuget/NuGet/NuGet.Config"
+          "/Users/amine/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "/usr/local/share/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/mac/Desktop/Amine/POO/POO.csproj": {
-                "projectPath": "/Users/mac/Desktop/Amine/POO/POO.csproj"
+              "/Users/amine/Documents/GitHub/Location-de-voiture/POO/POO.csproj": {
+                "projectPath": "/Users/amine/Documents/GitHub/Location-de-voiture/POO/POO.csproj"
               }
             }
           }
@@ -42,7 +41,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -50,15 +50,25 @@
           "dependencies": {
             "Microsoft.Data.Sqlite": {
               "target": "Package",
-              "version": "[8.0.0, )"
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.11.1, )"
+            },
+            "SQLitePCLRaw.bundle_e_sqlite3": {
+              "target": "Package",
+              "version": "[2.1.10, )"
             },
             "xunit": {
               "target": "Package",
-              "version": "[2.5.0, )"
+              "version": "[2.6.1, )"
             },
             "xunit.runner.visualstudio": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
-              "version": "[2.5.0, )"
+              "version": "[2.5.7, )"
             }
           },
           "imports": [
@@ -72,32 +82,41 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.19, 8.0.19]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.19, 8.0.19]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.403/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/mac/Desktop/Amine/POO/POO.csproj": {
+    "/Users/amine/Documents/GitHub/Location-de-voiture/POO/POO.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/mac/Desktop/Amine/POO/POO.csproj",
+        "projectUniqueName": "/Users/amine/Documents/GitHub/Location-de-voiture/POO/POO.csproj",
         "projectName": "POO",
-        "projectPath": "/Users/mac/Desktop/Amine/POO/POO.csproj",
-        "packagesPath": "/Users/mac/.nuget/packages/",
-        "outputPath": "/Users/mac/Desktop/Amine/POO/obj/",
+        "projectPath": "/Users/amine/Documents/GitHub/Location-de-voiture/POO/POO.csproj",
+        "packagesPath": "/Users/amine/.nuget/packages/",
+        "outputPath": "/Users/amine/Documents/GitHub/Location-de-voiture/POO/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/mac/.nuget/NuGet/NuGet.Config"
+          "/Users/amine/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "/usr/local/share/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -115,7 +134,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -137,12 +157,26 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.19, 8.0.19]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[8.0.19, 8.0.19]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.19, 8.0.19]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.403/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

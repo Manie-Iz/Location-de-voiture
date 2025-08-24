@@ -1,5 +1,6 @@
 using Xunit;
 using POO;
+using System.Data;
 
 namespace POO.Tests
 {
@@ -9,7 +10,7 @@ namespace POO.Tests
         public void Open_ReturnsOpenConnection()
         {
             using var conn = Db.Open();
-            Assert.Equal(System.Data.ConnectionState.Open, conn.State);
+            Assert.Equal(ConnectionState.Open, conn.State);
         }
     }
 }

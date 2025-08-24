@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POO", "POO\POO.csproj", "{F4E57CAA-FF8E-4CB2-9FE2-5506807C530B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POO.Tests", "POO.Tests\POO.Tests.csproj", "{D767D81D-BEC8-4A26-9278-6BAE4EE90511}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{F4E57CAA-FF8E-4CB2-9FE2-5506807C530B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F4E57CAA-FF8E-4CB2-9FE2-5506807C530B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F4E57CAA-FF8E-4CB2-9FE2-5506807C530B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D767D81D-BEC8-4A26-9278-6BAE4EE90511}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D767D81D-BEC8-4A26-9278-6BAE4EE90511}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D767D81D-BEC8-4A26-9278-6BAE4EE90511}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D767D81D-BEC8-4A26-9278-6BAE4EE90511}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

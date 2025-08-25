@@ -8,7 +8,7 @@ namespace POO
     public static class Schema
     {
         /// <summary>
-        /// Crée les tables nécessaires si elles n'existent pas déjà.
+        /// Crée les tables et index nécessaires si ils n'existent pas déjà.
         /// </summary>
         /// <param name="conn">Connexion SQLite ouverte.</param>
         public static void Ensure(SqliteConnection conn)
@@ -21,6 +21,8 @@ namespace POO
                 type TEXT NOT NULL CHECK(type IN ('client','chauffeur')),
                 actif INTEGER NOT NULL DEFAULT 1
             );
+
+            CREATE UNIQUE INDEX IF NOT EXISTS ux_personne_nom_type ON personne(nom, type);
 
             CREATE TABLE IF NOT EXISTS permis (
                 code TEXT PRIMARY KEY
@@ -43,6 +45,8 @@ namespace POO
                 FOREIGN KEY (permis_requis_code) REFERENCES permis(code)
             );
 
+            CREATE UNIQUE INDEX IF NOT EXISTS ux_vehicule_immat ON vehicule(immat);
+
             CREATE TABLE IF NOT EXISTS location (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 vehicule_id INTEGER NOT NULL,
@@ -50,11 +54,13 @@ namespace POO
                 chauffeur_id INTEGER,
                 debut TEXT NOT NULL,
                 fin TEXT NOT NULL,
-                statut TEXT NOT NULL DEFAULT 'en_cours',
+                statut TEXT NOT NULL DEFAULT 'reservee',
                 FOREIGN KEY (vehicule_id) REFERENCES vehicule(id),
                 FOREIGN KEY (client_id) REFERENCES personne(id),
                 FOREIGN KEY (chauffeur_id) REFERENCES personne(id)
             );
+
+            CREATE UNIQUE INDEX IF NOT EXISTS ux_location_exact ON location(vehicule_id, debut, fin);
 
             CREATE TABLE IF NOT EXISTS location_check (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -93,6 +99,8 @@ namespace POO
                 description TEXT NOT NULL,
                 FOREIGN KEY (permis_code) REFERENCES permis(code)
             );
+
+            CREATE UNIQUE INDEX IF NOT EXISTS ux_formation_unique ON formation(description, date_debut, date_fin);
 
             CREATE TABLE IF NOT EXISTS inscription_formation (
                 formation_id INTEGER NOT NULL,

@@ -7,7 +7,7 @@ namespace POO.Tests
     public class SchemaTests
     {
         [Fact]
-        public void Ensure_CreatesTables_Personne()
+        public void Ensure_CreeTablePersonne()
         {
             using var conn = new SqliteConnection("Data Source=:memory:");
             conn.Open();
@@ -16,11 +16,11 @@ namespace POO.Tests
             using var cmd = conn.CreateCommand();
             cmd.CommandText = "SELECT name FROM sqlite_master WHERE type='table' AND name='personne'";
             var result = cmd.ExecuteScalar();
-            Assert.Equal("personne", result);
+            Assert.Equal("personne", result as string);
         }
 
         [Fact]
-        public void Ensure_IsIdempotent()
+        public void Ensure_EstIdempotent()
         {
             using var conn = new SqliteConnection("Data Source=:memory:");
             conn.Open();
@@ -30,7 +30,7 @@ namespace POO.Tests
             using var cmd = conn.CreateCommand();
             cmd.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table'";
             object? o = cmd.ExecuteScalar();
-            long count = (o == null || o is DBNull) ? 0L : Convert.ToInt64(o);
+            long count = (o == null || o is DBNull) ? 0L : System.Convert.ToInt64(o);
             Assert.True(count >= 10);
         }
     }

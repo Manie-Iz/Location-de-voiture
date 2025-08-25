@@ -1,17 +1,13 @@
-using System;
 using Microsoft.Data.Sqlite;
 using POO;
 
 namespace POO.Tests
 {
     /// <summary>
-    /// Helpers pour initialiser une base en mémoire et créer le service.
+    /// Helpers pour initialiser une base en mémoire et créer les services.
     /// </summary>
     internal static class TestHelpers
     {
-        /// <summary>
-        /// Crée une connexion SQLite en mémoire, crée le schéma et insère les données de test.
-        /// </summary>
         public static SqliteConnection CreateInMemoryDb()
         {
             var conn = new SqliteConnection("Data Source=:memory:");
@@ -21,13 +17,30 @@ namespace POO.Tests
             return conn;
         }
 
-        /// <summary>
-        /// Retourne un IRentalService adossé à une base en mémoire.
-        /// </summary>
-        public static IRentalService CreateService()
+        public static ILocationService CreateLocationService(out SqliteConnection conn)
         {
-            var c = CreateInMemoryDb();
-            return new RentalService(c);
+            conn = CreateInMemoryDb();
+            return new LocationService(conn);
+        }
+
+        public static IVehiculeService CreateVehiculeService(out SqliteConnection conn)
+        {
+            conn = CreateInMemoryDb();
+            return new VehiculeService(conn);
+        }
+
+        public static IFormationService CreateFormationService(out SqliteConnection conn)
+        {
+            conn = CreateInMemoryDb();
+            return new FormationService(conn);
+        }
+
+        public static long ScalarLong(SqliteConnection conn, string sql)
+        {
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = sql;
+            object? o = cmd.ExecuteScalar();
+            return (o == null || o is DBNull) ? 0L : System.Convert.ToInt64(o);
         }
     }
 }
